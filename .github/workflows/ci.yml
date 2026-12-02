@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Validate for Claude
+        run: |
+          npx -y @anthropic-ai/claude-code@latest plugin validate .
+          for plugin in plugins/*/; do
+            npx -y @anthropic-ai/claude-code@latest plugin validate "$plugin"
+          done
+
+      - name: Validate for ChatGPT and Codex
+        run: |
+          base=https://agent-plugins.org/schemas/1.0.0
+          curl -fsSL -o "$RUNNER_TEMP/plugin.schema.json" "$base/plugin.schema.json"
+          curl -fsSL -o "$RUNNER_TEMP/mcp.schema.json" "$base/mcp.schema.json"
+          ajv="npx -y -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats --errors=text"
+          $ajv -s "$RUNNER_TEMP/plugin.schema.json" -d "plugins/*/plugin.json"
+          $ajv -s "$RUNNER_TEMP/mcp.schema.json" -d "plugins/*/mcp.json"
+
+      - name: Check both manifests carry the same version
+        run: |
+          for plugin in plugins/*/; do
+            claude=$(jq -r .version "$plugin.claude-plugin/plugin.json")
+            portable=$(jq -r .version "${plugin}plugin.json")
+            if [ "$claude" != "$portable" ]; then
+              echo "::error file=${plugin}plugin.json::version $portable differs from $claude in .claude-plugin/plugin.json"
+              exit 1
+            fi
+          done
