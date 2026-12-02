@@ -110,7 +110,7 @@ Connect your client to devguard as described in [Connect your AI](https://docs.d
   | Skill | Write on |
   | --- | --- |
   | isms-setup | Policies, Controls & frameworks, Organization structure, Tasks, Records, Assets, Vendors, Trainings |
-  | risk-assessment | Risks, Controls & frameworks, Proposals |
+  | risk-assessment | Risks, Proposals |
   | internal-audit | Audits, Proposals |
   | management-review | Processes, Records, Proposals |
 
