@@ -1,0 +1,11 @@
+{
+  "name": "devguard",
+  "owner": { "name": "devguard AG", "url": "https://devguard.ch" },
+  "plugins": [
+    {
+      "name": "devguard",
+      "source": "./plugins/devguard",
+      "description": "Connects your AI agent to devguard and adds skills for ISMS work, starting with the ISO/IEC 27001 internal audit."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "devguard": {
+      "type": "http",
+      "url": "https://app.devguard.ch/api/mcp/"
+    }
+  }
+}
