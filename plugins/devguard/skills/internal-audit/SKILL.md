@@ -30,7 +30,8 @@ These hold for the whole session, whatever the user asks.
 
 Connect the devguard MCP server at `https://app.devguard.ch/api/mcp/` and sign in with "Allow read and write". Writes over MCP need a paid devguard plan. With read-only access, steps 4 to 6 and the drafts still work, but the audit and the proposals have to be entered by hand. If the devguard tools are missing, ask the user to connect the server (in Claude Code, `/mcp`).
 
-- `searchApi` finds operations by keyword and returns each one's name and input schema. Search before each new kind of call. Never guess an operation name or a field.
+- The server lists ready-made read tools for common questions. This skill uses two of them: `listPeople` (each person with the business roles they hold) and `listDeadlines` (what is overdue or due soon). `searchApi` does not find these, because they are not API operations.
+- For everything else, `searchApi` finds operations by keyword and returns each one's name and input schema. Search before each new kind of call. Never guess an operation name or a field.
 - `readApi` runs a read and `writeApi` a write. The connection fills in the organization.
 - Lists come in pages. Ask for `limit: 100` and read every page before you count or conclude anything.
 - The API returns bare numbers. Write an ID the way the app shows it, so a search in the app finds it: the prefix, then the number padded to three digits.
@@ -60,7 +61,7 @@ Find out, from devguard first and then from the user:
 
 ### 2. Check impartiality
 
-For each auditor, find the business roles they hold. For each clause and control in the planned scope, collect the owner and approver roles on the linked policies, evidence, risks and treatment actions. List every control where the auditor holds one of those roles, and propose who audits it instead. In a small team that is usually a cross-audit, where each person audits the other's areas. If nobody is independent of an area, say so, and suggest an impartiality statement in the audit's objectives that names the limitation and how it is handled.
+For each auditor, find the business roles they hold with `listPeople`. For each clause and control in the planned scope, collect the owner and approver roles on the linked policies, evidence, risks and treatment actions. List every control where the auditor holds one of those roles, and propose who audits it instead. In a small team that is usually a cross-audit, where each person audits the other's areas. If nobody is independent of an area, say so, and suggest an impartiality statement in the audit's objectives that names the limitation and how it is handled.
 
 ### 3. Programme and plan
 
@@ -76,7 +77,7 @@ On a yes, create or update one audit per year, of type `INTERNAL`, with its scop
 
 ### 4. Pre-audit gap check
 
-Read only. For the clauses and controls in scope, list:
+Read only. Start with `listDeadlines` for what is overdue. For the clauses and controls in scope, list:
 
 - controls with no linked evidence, or with evidence that is not done, not approved or past its review date;
 - policies that are not published, past their review date, or mapped to no control;
@@ -112,7 +113,7 @@ Write the working papers as a document the auditor keeps (Markdown, or Word wher
 
 ### 7. Findings
 
-Draft findings from the auditor's notes and the gaps they confirmed, never from your own checks alone. For each finding, give the requirement (clause or control), what was found, the evidence with IDs, and a proposed grade with the reason:
+Draft findings from the auditor's notes and the gaps they confirmed, never from your own checks alone. For each finding, give a short name, the requirement (clause or control), what was found, the evidence with IDs, and a proposed grade with the reason:
 
 - **Major nonconformity:** a requirement not met at all, or a failure that puts in doubt whether the ISMS achieves its intended results. Several minor nonconformities against the same requirement can add up to one.
 - **Minor nonconformity:** a single, contained failure to meet a requirement.
@@ -130,7 +131,7 @@ Draft the report text:
 - the findings by grade, and what was sampled without a finding;
 - a conclusion on whether the ISMS conforms to the organization's own requirements and to the standard, and whether it is effectively implemented and maintained (9.2.1).
 
-devguard does not let an agent write an audit's conclusion, so give it to the auditor as text to edit and enter. Then propose a `MANAGEMENT_REVIEW_INPUT` (title, summary, period) with the results for the management review (9.3). Once the findings are accepted and the conclusion is entered, the auditor exports the report as a PDF from the audit reports in devguard.
+devguard does not let an agent write an audit's conclusion, so give it to the auditor as text to edit and enter. Once the conclusion is in, the audit is signed off and devguard refuses an agent's changes to it, so finish every write to the audit before then. Then propose a `MANAGEMENT_REVIEW_INPUT` (title, summary, period) with the results for the management review (9.3). Once the findings are accepted and the conclusion is entered, the auditor exports the report as a PDF from the audit reports in devguard.
 
 ## Done when
 
