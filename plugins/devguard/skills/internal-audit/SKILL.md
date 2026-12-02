@@ -28,7 +28,7 @@ These hold for the whole session, whatever the user asks.
 
 ## Access
 
-Connect the devguard MCP server at `https://app.devguard.ch/api/mcp/` and sign in with "Allow read and write". Writes over MCP need a paid devguard plan. With read-only access, steps 4 to 6 and the drafts still work, but the audit and the proposals have to be entered by hand. If the devguard tools are missing, ask the user to connect the server (in Claude Code, `/mcp`).
+Connect the devguard MCP server at `https://app.devguard.ch/api/mcp/` and sign in with "Allow read and write". Writes over MCP need a paid devguard plan. With read-only access, steps 4 to 6 and the drafts still work, but the audit and the proposals have to be entered by hand. If the devguard tools are missing, ask the user to connect devguard as described in https://docs.devguard.ch/settings/integrations/mcp (with the devguard plugin in Claude Code, `/mcp` signs in).
 
 - The server lists ready-made read tools for common questions. This skill uses two of them: `listPeople` (each person with the business roles they hold) and `listDeadlines` (what is overdue or due soon). `searchApi` does not find these, because they are not API operations.
 - For everything else, `searchApi` finds operations by keyword and returns each one's name and input schema. Search before each new kind of call. Never guess an operation name or a field.

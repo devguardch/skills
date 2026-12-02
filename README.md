@@ -28,18 +28,18 @@ What it never does: approve, accept, verify or conclude anything; write outside 
 
 Then run `/mcp` to sign in to devguard, and ask "prepare our internal audit" or run `/devguard:internal-audit`.
 
-**Claude apps (claude.ai, Claude Desktop)**
-
-Add devguard as a custom connector with the URL `https://app.devguard.ch/api/mcp/`. Then download `internal-audit.zip` from the [latest release](https://github.com/devguardch/skills/releases/latest) and upload it as a skill.
-
 **Other clients**
 
-Connect the devguard MCP server at `https://app.devguard.ch/api/mcp/`, then add the folder `plugins/devguard/skills/internal-audit` as a skill. It is a plain `SKILL.md` in the Agent Skills format.
+Connect your client to devguard as described in [Connect your AI](https://docs.devguard.ch/settings/integrations/mcp). Then add the skill:
+
+- claude.ai and Claude Desktop: upload `internal-audit.zip` from the [latest release](https://github.com/devguardch/skills/releases/latest).
+- Any other client that reads the Agent Skills format: add the folder `plugins/devguard/skills/internal-audit`, a plain `SKILL.md`.
 
 ## Requirements
 
 - A devguard organization with ISO/IEC 27001:2022 adopted.
-- Read and write access for the MCP connection, which needs a paid devguard plan. With read-only access, the checks and drafts still work, and you enter the audit and the findings yourself.
+- A connection that may write, which needs a paid devguard plan. See [What your AI can change](https://docs.devguard.ch/settings/integrations/mcp#what-your-ai-can-change). With read-only access, the checks and drafts still work, and you enter the audit and the findings yourself.
+- If you connect with a token, give it **Read** on all areas and **Write** on **Audits** and **Proposals** only. devguard then refuses any other write, whatever the agent is told.
 
 ## Your data
 
