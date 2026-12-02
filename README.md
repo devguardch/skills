@@ -28,6 +28,10 @@ What it never does: approve, accept, verify or conclude anything; write outside 
 
 Then run `/mcp` to sign in to devguard, and ask "prepare our internal audit" or run `/devguard:internal-audit`.
 
+**Claude apps (claude.ai, Claude Desktop)**
+
+Add devguard as a custom connector with the URL `https://app.devguard.ch/api/mcp/`. Then download `internal-audit.zip` from the [latest release](https://github.com/devguardch/skills/releases/latest) and upload it as a skill.
+
 **Other clients**
 
 Connect the devguard MCP server at `https://app.devguard.ch/api/mcp/`, then add the folder `plugins/devguard/skills/internal-audit` as a skill. It is a plain `SKILL.md` in the Agent Skills format.
@@ -40,6 +44,12 @@ Connect the devguard MCP server at `https://app.devguard.ch/api/mcp/`, then add 
 ## Your data
 
 The skill runs in your AI client. Your ISMS data goes to the model that client uses, under that provider's terms and in its region. If the data has to stay in the EU or in Switzerland, choose a client and model hosting that keeps it there.
+
+## Releasing
+
+1. Raise `version` in `plugins/devguard/.claude-plugin/plugin.json` and commit.
+2. Run `claude plugin tag plugins/devguard --push`. It validates the plugin, tags the commit `devguard--v<version>` and pushes the tag.
+3. The release workflow publishes a GitHub release for the tag, with one zip per skill for the Claude apps.
 
 ## License
 

@@ -1,6 +1,7 @@
 ---
 name: internal-audit
 description: Prepare an ISO/IEC 27001:2022 internal audit (clause 9.2) from the ISMS an organization runs in devguard. Drafts the audit programme and plan, runs a pre-audit gap check and a consistency check, writes checklists with interview questions and a sample, drafts graded findings, and drafts the report and the management review input. The agent prepares and proposes; a named internal auditor audits and decides. Use when someone asks to plan, prepare, run or write up an internal audit in devguard, or asks what an auditor would find.
+license: MIT
 ---
 
 # Internal audit
