@@ -1,7 +1,7 @@
 {
   "name": "devguard",
   "version": "0.1.0",
-  "description": "Connects your AI agent to devguard and adds skills for ISMS work, starting with the ISO/IEC 27001 internal audit.",
+  "description": "Connects your AI agent to devguard and adds skills for ISO/IEC 27001 work: ISMS setup, risk assessment and SoA, internal audit, and management review.",
   "author": {
     "name": "devguard AG",
     "url": "https://devguard.ch"
@@ -12,7 +12,10 @@
   "keywords": [
     "iso27001",
     "isms",
+    "risk-assessment",
+    "statement-of-applicability",
     "internal-audit",
+    "management-review",
     "compliance",
     "devguard"
   ],

@@ -9,7 +9,7 @@
     {
       "name": "devguard",
       "source": "./plugins/devguard",
-      "description": "Connects your AI agent to devguard and adds skills for ISMS work, starting with the ISO/IEC 27001 internal audit."
+      "description": "Connects your AI agent to devguard and adds skills for ISO/IEC 27001 work: ISMS setup, risk assessment and SoA, internal audit, and management review."
     }
   ]
 }

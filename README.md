@@ -22,11 +22,38 @@
 
 | Skill | What it does | Run it |
 | --- | --- | --- |
-| [internal-audit](plugins/devguard/skills/internal-audit/SKILL.md) | Prepares an ISO/IEC 27001:2022 internal audit (clause 9.2) from your ISMS in devguard | `/devguard:internal-audit`, or ask "prepare our internal audit" |
+| [isms-setup](plugins/devguard/skills/isms-setup/SKILL.md) | Builds an ISO/IEC 27001:2022 ISMS that describes what you really do: scope, policies, roles, objectives, registers (clauses 4 to 7, 9.1) | `/devguard:isms-setup`, or ask "help us set up our ISMS" |
+| [risk-assessment](plugins/devguard/skills/risk-assessment/SKILL.md) | Assesses and treats risks on your own criteria and prepares the Statement of Applicability (6.1.2, 6.1.3, 8.2, 8.3) | `/devguard:risk-assessment`, or ask "re-assess our risks" |
+| [internal-audit](plugins/devguard/skills/internal-audit/SKILL.md) | Prepares an internal audit (9.2) | `/devguard:internal-audit`, or ask "prepare our internal audit" |
+| [management-review](plugins/devguard/skills/management-review/SKILL.md) | Prepares the management review (9.3) and drafts its minutes | `/devguard:management-review`, or ask "prepare our management review" |
+
+Every skill works from the data you already keep in devguard and names the records each statement rests on. It never approves, accepts, verifies or concludes anything, writes only what its job needs, and asks before every write. On its side, devguard refuses every decision from an agent, whatever the agent is told.
+
+### isms-setup
+
+The skill interviews you about how the organization works, then drafts the ISMS around that, not around a template:
+
+1. **Adopt the standard.** ISO/IEC 27001:2022, with a roadmap to your target date if you have one.
+2. **Foundation.** Scope and context, the information security policy, objectives and the monitoring plan, from devguard's templates rewritten to match practice.
+3. **Topic policies.** Only the ones you need, each with an owner, a review schedule and its clauses and controls mapped.
+4. **Registers.** Roles with their competence, assets, suppliers, trainings, and a record category for each recurring activity.
+
+Planned measures are written as planned, with a date and an owner. Every policy stays a draft until a person approves it.
+
+### risk-assessment
+
+1. **Criteria.** Reads your risk criteria and rates only on your scales.
+2. **Identify.** Finds risks in your assets, suppliers, incidents, findings and failing checks, and what changed since the last review.
+3. **Analyse and evaluate.** Proposes ratings before and after treatment, each with its reason. The residual rating counts only controls in place today.
+4. **Treat.** Drafts treatment actions with owners and due dates, and links them to their controls.
+5. **Statement of Applicability.** Proposes applicability and a justification for each change.
+6. **Risk review.** Starts the review that records the assessment, for the risk owners to decide.
+
+Ratings, treatment and applicability go to devguard as proposals. The risk owners accept them, accept the residual risk and approve the SoA.
 
 ### internal-audit
 
-An internal audit is done by a person: they interview, look at evidence, take samples and sign the report. This skill does the preparation around them, from the data you already keep in devguard:
+An internal audit is done by a person: they interview, look at evidence, take samples and sign the report. This skill does the preparation around them:
 
 1. **Programme and plan.** The scope comes from your SoA and risk register: clauses 4 to 10 every year, every applicable Annex A control once in the three-year cycle, and every year the controls with high risks, open findings or failing checks.
 2. **Pre-audit gap check.** Missing or outdated evidence, policies without a control, overdue reviews and tasks, and inactive integration checks.
@@ -35,7 +62,15 @@ An internal audit is done by a person: they interview, look at evidence, take sa
 5. **Findings.** Graded as major, minor, observation or opportunity for improvement, and proposed to devguard for a person to accept.
 6. **Report.** A draft of the audit report and the input for the management review (9.3).
 
-Every gap and finding names the devguard records it rests on. The skill never approves, accepts, verifies or concludes anything, never writes outside the audit and its proposals, and asks before every write. On its side, devguard refuses every decision from an agent, whatever the agent is told.
+The skill writes nothing outside the audit and its proposals.
+
+### management-review
+
+1. **Inputs.** Gathers the inputs a to g of clause 9.3.2 for the period, with the bad news first, and proposes each one to devguard. Once accepted, they print in the management review report.
+2. **Agenda.** Puts the items that need a decision first.
+3. **Minutes.** Turns your notes from the meeting into draft minutes and an action list.
+
+Top management decides and concludes. People tick the review checklist, enter its actions and finalize the minutes.
 
 ## Install
 
@@ -46,7 +81,7 @@ Every gap and finding names the devguard records it rests on. The skill never ap
 /plugin install devguard@devguard
 ```
 
-Then run `/mcp` to sign in to devguard, and ask "prepare our internal audit" or run `/devguard:internal-audit`.
+Then run `/mcp` to sign in to devguard, and run a skill, such as `/devguard:internal-audit`, or just ask "prepare our internal audit".
 
 ### Codex and the ChatGPT desktop app
 
@@ -60,17 +95,24 @@ The ChatGPT desktop app reads the same setup: once the marketplace is added, you
 
 ### Other clients
 
-Connect your client to devguard as described in [Connect your AI](https://docs.devguard.ch/settings/integrations/mcp). Then add the skill:
+Connect your client to devguard as described in [Connect your AI](https://docs.devguard.ch/settings/integrations/mcp). Then add the skills you want:
 
-- **claude.ai and Claude Desktop:** upload `internal-audit.zip` from the [latest release](https://github.com/devguardch/skills/releases/latest).
-- **ChatGPT on the web:** add devguard as a custom MCP server under **Plugins**, then upload the skill under **Plugins**, **Skills**. ChatGPT offers skills on its Business, Enterprise, Healthcare and Edu plans.
-- **Any client that reads the Agent Skills format:** add the folder [`plugins/devguard/skills/internal-audit`](plugins/devguard/skills/internal-audit), a plain `SKILL.md`.
+- **claude.ai and Claude Desktop:** upload each skill's zip, such as `internal-audit.zip`, from the [latest release](https://github.com/devguardch/skills/releases/latest).
+- **ChatGPT on the web:** add devguard as a custom MCP server under **Plugins**, then upload the skills under **Plugins**, **Skills**. ChatGPT offers skills on its Business, Enterprise, Healthcare and Edu plans.
+- **Any client that reads the Agent Skills format:** add the folders under [`plugins/devguard/skills`](plugins/devguard/skills), each a plain `SKILL.md`.
 
 ## Requirements
 
 - A devguard organization with ISO/IEC 27001:2022 adopted.
-- A connection that may write, which needs a paid devguard plan. See [What your AI can change](https://docs.devguard.ch/settings/integrations/mcp#what-your-ai-can-change). With read-only access, the checks and drafts still work, and you enter the audit and the findings yourself.
-- If you connect with a token, give it **Read** on all areas and **Write** on **Audits** and **Proposals** only. devguard then refuses any other write, whatever the agent is told.
+- A connection that may write, which needs a paid devguard plan. See [What your AI can change](https://docs.devguard.ch/settings/integrations/mcp#what-your-ai-can-change). With read-only access, the checks and drafts still work, and you enter the results yourself.
+- If you connect with a token, give it **Read** on all areas and **Write** only on the areas the skills you use need. devguard then refuses any other write, whatever the agent is told.
+
+  | Skill | Write on |
+  | --- | --- |
+  | isms-setup | Policies, Controls & frameworks, Organization structure, Tasks, Records, Assets, Vendors, Trainings |
+  | risk-assessment | Risks, Controls & frameworks, Proposals |
+  | internal-audit | Audits, Proposals |
+  | management-review | Processes, Records, Proposals |
 
 ## Your data
 
@@ -87,7 +129,11 @@ plugins/devguard/
 ├── .mcp.json                          devguard MCP server for Claude
 ├── mcp.json                           devguard MCP server for ChatGPT and Codex
 ├── assets/icon.png
-└── skills/internal-audit/SKILL.md
+└── skills/
+    ├── isms-setup/SKILL.md
+    ├── risk-assessment/SKILL.md
+    ├── internal-audit/SKILL.md
+    └── management-review/SKILL.md
 ```
 
 ## Development
