@@ -1,0 +1,12 @@
+{
+  "name": "devguard",
+  "interface": { "displayName": "devguard" },
+  "plugins": [
+    {
+      "name": "devguard",
+      "source": { "source": "local", "path": "./plugins/devguard" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

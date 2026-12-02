@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "devguard",
+  "version": "0.1.0",
+  "description": "Connects your AI agent to devguard and adds skills for ISMS work, starting with the ISO/IEC 27001 internal audit.",
+  "author": { "name": "devguard AG", "url": "https://devguard.ch" },
+  "homepage": "https://devguard.ch",
+  "repository": "https://github.com/devguardch/skills",
+  "license": "MIT",
+  "keywords": ["iso27001", "isms", "internal-audit", "compliance", "devguard"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "devguard",
+        "shortDescription": "ISO 27001 internal audits",
+        "longDescription": "Connects ChatGPT and Codex to the ISMS your organization runs in devguard and adds an internal-audit skill for ISO/IEC 27001:2022 (clause 9.2). It drafts the audit programme and plan from your Statement of Applicability and risks, checks for missing evidence and overdue reviews, compares policies, controls and risks for contradictions, writes interview checklists with a sample, and drafts graded findings and the audit report. For the people who run an ISMS and its internal auditors. The agent proposes and a person decides: findings go to devguard as proposals that someone accepts, and devguard refuses approvals, acceptances and conclusions from an agent. Writing needs a paid devguard plan.",
+        "developerName": "devguard AG",
+        "category": "Productivity",
+        "capabilities": ["Read compliance data", "Draft audits and findings for review"],
+        "websiteURL": "https://devguard.ch",
+        "supportURL": "https://docs.devguard.ch/",
+        "privacyPolicyURL": "https://www.devguard.ch/privacy/",
+        "termsOfServiceURL": "https://www.devguard.ch/terms/",
+        "defaultPrompt": [
+          "Prepare our ISO 27001 internal audit",
+          "Run a pre-audit gap check for our next internal audit",
+          "Draft interview questions for the access control area"
+        ],
+        "brandColor": "#F55068",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

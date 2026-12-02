@@ -28,11 +28,22 @@ What it never does: approve, accept, verify or conclude anything; write outside 
 
 Then run `/mcp` to sign in to devguard, and ask "prepare our internal audit" or run `/devguard:internal-audit`.
 
+**Codex and the ChatGPT desktop app**
+
+```
+codex plugin marketplace add devguardch/skills
+codex plugin add devguard@devguard
+codex mcp login devguard
+```
+
+The ChatGPT desktop app reads the same setup: once the marketplace is added, you can also install devguard from its Plugins Directory.
+
 **Other clients**
 
 Connect your client to devguard as described in [Connect your AI](https://docs.devguard.ch/settings/integrations/mcp). Then add the skill:
 
 - claude.ai and Claude Desktop: upload `internal-audit.zip` from the [latest release](https://github.com/devguardch/skills/releases/latest).
+- ChatGPT on the web: add devguard as a custom MCP server under **Plugins**, then upload the skill under **Plugins**, **Skills**. ChatGPT offers skills on its Business, Enterprise, Healthcare and Edu plans.
 - Any other client that reads the Agent Skills format: add the folder `plugins/devguard/skills/internal-audit`, a plain `SKILL.md`.
 
 ## Requirements
@@ -47,7 +58,7 @@ The skill runs in your AI client. Your ISMS data goes to the model that client u
 
 ## Releasing
 
-1. Raise `version` in `plugins/devguard/.claude-plugin/plugin.json` and commit.
+1. Raise `version` in both manifests and commit: `plugins/devguard/.claude-plugin/plugin.json` for Claude, and `plugins/devguard/plugin.json` for ChatGPT and Codex.
 2. Run `claude plugin tag plugins/devguard --push`. It validates the plugin, tags the commit `devguard--v<version>` and pushes the tag.
 3. The release workflow publishes a GitHub release for the tag, with one zip per skill for the Claude apps.
 

@@ -18,11 +18,13 @@ jobs:
         run: |
           plugin="${GITHUB_REF_NAME%%--v*}"
           version="${GITHUB_REF_NAME##*--v}"
-          manifest="plugins/$plugin/.claude-plugin/plugin.json"
-          if [ "$(jq -r .version "$manifest")" != "$version" ]; then
-            echo "::error::$GITHUB_REF_NAME does not match the version in $manifest"
-            exit 1
-          fi
+          # Claude's manifest and the portable one ChatGPT and Codex read.
+          for manifest in "plugins/$plugin/.claude-plugin/plugin.json" "plugins/$plugin/plugin.json"; do
+            if [ "$(jq -r .version "$manifest")" != "$version" ]; then
+              echo "::error::$GITHUB_REF_NAME does not match the version in $manifest"
+              exit 1
+            fi
+          done
 
       - name: Zip each skill for upload to the Claude apps
         run: |
