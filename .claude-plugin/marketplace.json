@@ -1,6 +1,10 @@
 {
   "name": "devguard",
-  "owner": { "name": "devguard AG", "url": "https://devguard.ch" },
+  "description": "Skills for working in devguard through its MCP server.",
+  "owner": {
+    "name": "devguard AG",
+    "url": "https://devguard.ch"
+  },
   "plugins": [
     {
       "name": "devguard",
